@@ -1,18 +1,18 @@
 // getRecommendations.js
 
 const getRecommendations = (
-  formData = { selectedPreferences: [], selectedFeatures: [], mode: "SingleProduct" },
+  formData = { selectedPreferences: [], selectedFeatures: [], selectedRecommendationType: "SingleProduct" },
   products
 ) => {
-  if (!products.length) return [];
+  if (!products?.length) return [];
 
-  const { selectedPreferences, selectedFeatures, mode } = formData;
+  const { selectedPreferences = [], selectedFeatures = [], selectedRecommendationType } = formData;
 
   const productsScore = products.map((product, index) => {
     let score = 0;
 
     // Score by Preferences
-    if (product.preferences && product.preferences?.length) {
+    if (product.preferences?.length) {
       const matchedPreferences = product.preferences.filter(preference =>
         selectedPreferences.includes(preference)
       );
@@ -20,7 +20,7 @@ const getRecommendations = (
     }
 
     // Score by Features
-    if (product.features && product.features?.length) {
+    if (product.features?.length) {
       const matchedFeatures = product.features.filter(feature =>
         selectedFeatures.includes(feature)
       );
@@ -44,8 +44,8 @@ const getRecommendations = (
     return b.index - a.index;
   });
 
-  if (mode === "SingleProduct") {
-    return productsWithScore[0] || null;
+  if (selectedRecommendationType === "SingleProduct") {
+    return productsWithScore.length ? [productsWithScore[0]] : [];
   }
 
   return productsWithScore;
