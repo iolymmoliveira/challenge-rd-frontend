@@ -80,4 +80,35 @@ describe('recommendationService', () => {
     expect(recommendations).toHaveLength(1);
     expect(recommendations[0].name).toBe('RD Conversas');
   });
+
+  test('Deve retornar um array vazio se a lista de produtos for nula ou vazia', () => {
+    const formData = { 
+      selectedPreferences: ['Qualquer coisa'], 
+      selectedRecommendationType: 'MultipleProducts' 
+    };
+    
+    expect(recommendationService.getRecommendations(formData, null)).toEqual([]);
+    expect(recommendationService.getRecommendations(formData, [])).toEqual([]);
+  });
+
+  test('Deve retornar array vazio se nenhum produto corresponder às preferências', () => {
+    const formData = { 
+      selectedPreferences: ['Preferência Inexistente'], 
+      selectedRecommendationType: 'MultipleProducts' 
+    };
+
+    const recommendations = recommendationService.getRecommendations(formData, mockProducts);
+    expect(recommendations).toHaveLength(0);
+  });
+
+  test('Deve lidar com formData sem as chaves de preferências ou features', () => {
+    const formData = { 
+      selectedRecommendationType: 'MultipleProducts' 
+    };
+    
+    // Não deve lançar erro e deve retornar vazio (score 0)
+    const recommendations = recommendationService.getRecommendations(formData, mockProducts);
+    expect(Array.isArray(recommendations)).toBe(true);
+    expect(recommendations).toHaveLength(0);
+  });
 });
