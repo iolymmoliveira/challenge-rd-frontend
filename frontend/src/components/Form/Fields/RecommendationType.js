@@ -3,7 +3,7 @@ import Checkbox from '../../shared/Checkbox';
 
 function RecommendationType({ onRecommendationTypeChange }) {
   return (
-    <div className="mb-4">
+    <div className="mb-4 p-4 bg-white rounded-lg shadow-md">
       <h2 className="text-lg font-bold mb-2">Tipo de Recomendação:</h2>
       <div className="flex items-center">
         <Checkbox

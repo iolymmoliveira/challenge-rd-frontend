@@ -14,7 +14,7 @@ function Features({ features, selectedFeatures = [], onFeatureChange }) {
   };
 
   return (
-    <div className="mb-4">
+    <div className="mb-4 p-4 bg-white rounded-lg shadow-md">
       <h2 className="text-lg font-bold mb-2">Funcionalidades:</h2>
       <ul>
         {features.map((feature, index) => (
